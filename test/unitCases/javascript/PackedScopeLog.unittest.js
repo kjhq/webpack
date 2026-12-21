@@ -330,6 +330,11 @@ const mapped = [
 		edits: [[23, 23, "REF._"]]
 	},
 	{
+		title: "an arrow replaced by an expression",
+		source: "packed-scope-log-arrow-reading-name",
+		edits: [[17, 23, "/* unused reexport */ 0"]]
+	},
+	{
 		title: "scopes of several kinds",
 		source: "packed-scope-log-scopes-of-several-kinds",
 		edits: []
@@ -1043,6 +1048,19 @@ describe("PackedScopeLog", () => {
 		expect(
 			scopeLogOfSource(packed, ownOfBlanked, blankedCode, parsed)
 		).toBeDefined();
+		// a removed statement's `;` and an arrow's moved `)` name nothing
+		for (const content of [";    ", "    )"]) {
+			const marked = new ReplaceSource(parsed);
+			marked.replace(0, 4, content);
+			expect(
+				scopeLogOfSource(
+					packed,
+					new ReplaceSource(marked),
+					/** @type {string} */ (marked.source()),
+					parsed
+				)
+			).toBeDefined();
+		}
 		const rewritten = new ReplaceSource(parsed);
 		rewritten.replace(0, 4, "let  ");
 		expect(
