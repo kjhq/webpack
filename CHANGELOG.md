@@ -1,5 +1,27 @@
 # webpack
 
+## 5.114.3
+
+### Patch Changes
+
+- Fix minified inlined arguments, nested functions, captured names, asm.js `if`s. (by [@alexander-akait](https://github.com/alexander-akait) in [#24346](https://github.com/webpack/webpack/pull/24346))
+
+- Keep the values an inlined call's argument reads from outside it. (by [@bjohansebas](https://github.com/bjohansebas) in [#24330](https://github.com/webpack/webpack/pull/24330))
+
+- Keep the call an arrow function returns when minifying a call whose result is unused. (by [@alexander-akait](https://github.com/alexander-akait) in [#24349](https://github.com/webpack/webpack/pull/24349))
+
+- Cache dependencies below a file and notice missing files once created. (by [@bjohansebas](https://github.com/bjohansebas) in [#24332](https://github.com/webpack/webpack/pull/24332))
+
+- Keep the `#fragment` of assets inlined as data URIs. (by [@bjohansebas](https://github.com/bjohansebas) in [#24336](https://github.com/webpack/webpack/pull/24336))
+
+- Inline JavaScript helpers, simplify conditional expressions and switch statements, and reuse short names across scopes during minification. (by [@aryanraj45](https://github.com/aryanraj45) in [#24308](https://github.com/webpack/webpack/pull/24308))
+
+- Reduce JavaScript minifier allocations and speed up analysis and printing. (by [@alexander-akait](https://github.com/alexander-akait) in [#24319](https://github.com/webpack/webpack/pull/24319))
+
+- Reduce repeated reads in syntax processing and minification. (by [@alexander-akait](https://github.com/alexander-akait) in [#24335](https://github.com/webpack/webpack/pull/24335))
+
+- Reduce repeated work in Markdown parsing and printing. (by [@alexander-akait](https://github.com/alexander-akait) in [#24345](https://github.com/webpack/webpack/pull/24345))
+
 ## 5.114.2
 
 ### Patch Changes
