@@ -455,11 +455,21 @@ const mapped = [
 		title: "inserted text with a computed key reading a name",
 		source: "packed-scope-log-declared-constant",
 		edits: [[17, 17, "({ [c]: 1 })"]]
+	},
+	{
+		title: "a declaration removed as dead code after a trailing comment",
+		source: "packed-scope-log-declarations-removed-after-a-trailing-comment",
+		edits: [[29, 46, "// removed by dead control flow\n"]]
 	}
 ];
 
 /** @type {EditCase[]} */
 const refused = [
+	{
+		title: "a declaration removed after a line whose `//` may be in a string",
+		source: "packed-scope-log-declarations-removed-after-a-trailing-comment",
+		edits: [[64, 79, "// removed by dead control flow\n"]]
+	},
 	{
 		title: "a default export declaration no generator logged",
 		source: "packed-scope-log-a-default-export-literal",
