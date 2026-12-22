@@ -544,6 +544,36 @@ describe("parseHtml — tree-construction edge cases (SoA columns)", () => {
 describe("SourceProcessor — streamed walk recycling", () => {
 	const { SourceProcessor } = require("../../../lib/html/syntax");
 
+	it("keeps ordinals stable across id reuse and the next print", () => {
+		const input = fixture(
+			"html",
+			"source-processor-a-run-inside-a-run-streamed-outer"
+		);
+		/** @type {number[]} */
+		const ordinals = [];
+		// The div is entered before the first flush and exits after it.
+		// The following em can reuse its id but must have its own ordinal.
+		const processor = new SourceProcessor().use({
+			[NodeType.Element]: {
+				enter: (path) => {
+					if (path.name() === "div" || path.name() === "em") {
+						ordinals.push(path.ordinal());
+					}
+				},
+				exit: (path) => {
+					if (path.name() === "div") ordinals.push(path.ordinal());
+				}
+			}
+		});
+		processor.process(input);
+		const streamed = ordinals.splice(0);
+		expect(streamed).toHaveLength(3);
+		expect(streamed[1]).toBe(streamed[0]);
+		expect(streamed[2]).toBeGreaterThan(streamed[0]);
+		processor.process(input, { mode: "minify" });
+		expect(ordinals).toEqual(streamed);
+	});
+
 	it("materializes a streamed implied tag as the walked one does", () => {
 		// The streamed path decides this where the node is known, the walked one on
 		// the first piece emitted, so the two have to agree on the same document.
