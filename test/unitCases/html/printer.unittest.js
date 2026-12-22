@@ -1270,6 +1270,51 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 	const print = (source, options) =>
 		new SourceProcessor().process(source, options).code;
 
+	it("lays out streamed and composed children and respects replaced text", () => {
+		const {
+			SourceProcessor: Processor
+		} = require("../../../lib/util/SourceProcessor");
+		const { group, line } = require("../../../lib/util/printDoc");
+		const { printer } = htmlSyntax.printer;
+		const source = fixture(
+			"html",
+			"parse-html-source-processor-walks-template-content-as-a-document-fragment"
+		);
+		let replace = false;
+		const processor = new Processor(
+			htmlSyntax.parser.grammar,
+			(path, writer) => {
+				const text = printer(path, writer);
+				if (path.type() !== NodeType.Text) return text;
+				writer.printedDocument(
+					path.node,
+					text,
+					group(["first", line, "second"])
+				);
+				return replace ? "replaced" : text;
+			},
+			undefined,
+			A
+		);
+		expect(processor.process(source, { mode: "beautify" }).code).toContain(
+			"first second"
+		);
+		expect(
+			processor.process(source, { mode: "beautify", printWidth: 13 }).code
+		).toContain("first\n    second");
+		const streamed = fixture(
+			"html",
+			"source-processor-beautifying-should-beautify-an-implied-paragraph"
+		);
+		expect(processor.process(streamed, { mode: "beautify" }).code).toContain(
+			"first second"
+		);
+		replace = true;
+		expect(processor.process(source, { mode: "beautify" }).code).toContain(
+			"replaced"
+		);
+	});
+
 	it("keeps the end tag of a cell or caption last in a template", () => {
 		// `</template>` clears the formatting list back to one marker only, so
 		// the one an open cell or caption pushed is taken and the template's stays.
