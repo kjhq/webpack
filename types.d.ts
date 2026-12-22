@@ -41327,9 +41327,15 @@ declare abstract class Watching {
 	): void;
 
 	/**
-	 * Processes the provided error callback.
+	 * Starts a new build, or queues one when a build is running.
 	 */
-	invalidate(callback?: (err: null | Error, result?: void) => void): void;
+	invalidate(
+		callback?: (err: null | Error, result?: void) => void,
+		options?: {
+			changedFiles?: Iterable<string>;
+			removedFiles?: Iterable<string>;
+		}
+	): void;
 	suspend(): void;
 	resume(): void;
 
